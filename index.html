@@ -40,6 +40,7 @@
 :root { box-sizing: border-box; }
 *, *::before, *::after { box-sizing: inherit; }
 html, body { height: 100%; }
+.app { height: 100dvh; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-ui); overflow: hidden; }
 [hidden] { display: none !important; }
 button, input { font: inherit; color: inherit; }
@@ -47,12 +48,13 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.app { position: relative; height: 100%; overflow: hidden; background: var(--sea); }
+.app { position: relative; height: 100%; height: 100dvh; overflow: hidden; background: var(--sea); }
 #map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; outline-offset: -3px; }
 #map.dragging { cursor: grabbing; }
 .ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
-  padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  padding-top: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .ui > * { pointer-events: none; }
+.ui > .top { flex-shrink: 0; }
 .ui .panel, .ui button, .ui label, .ui .sheet, .ui .zoom { pointer-events: auto; }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 
@@ -109,7 +111,7 @@ h1 { margin: 0; font: 400 23px/1.1 var(--font-display); letter-spacing: .005em; 
 .zoom button:hover { background: var(--hair); }
 .zoom svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 
-.dock { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 780px; margin-inline: auto; }
+.dock { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 780px; margin-inline: auto; flex: 0 1 auto; min-height: 0; }
 .dock > * { width: 100%; }
 .hint { padding: 14px 54px 14px 16px; position: relative; }
 .hint-x { position: absolute; top: 8px; right: 8px; z-index: 1; }
@@ -147,7 +149,7 @@ h1 { margin: 0; font: 400 23px/1.1 var(--font-display); letter-spacing: .005em; 
 .skip { align-self: center; width: auto; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--axis); background: var(--surface); font-size: 12.5px; box-shadow: var(--shadow); }
 
 .sheet { background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; box-shadow: var(--shadow);
-  max-height: min(62vh, 580px); overflow: auto; overscroll-behavior: contain; animation: rise .38s cubic-bezier(.2, .8, .2, 1) both; }
+  max-height: min(62vh, 580px); max-height: min(62dvh, 580px); min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; overflow-anchor: none; overflow-x: hidden; animation: rise .38s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 .sheet-head { position: sticky; top: 0; z-index: 2; background: var(--surface); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 10px; padding: 10px 14px; border-bottom: 1px solid var(--hair); }
 .sheet-head > div:first-child { flex: 1 1 190px; min-width: 0; }
@@ -162,7 +164,7 @@ h1 { margin: 0; font: 400 23px/1.1 var(--font-display); letter-spacing: .005em; 
 .summary b { font-weight: 600; }
 .sheet.collapsed .summary { display: flex; }
 .sheet.collapsed .sheet-body { display: none; }
-.sheet-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--hair); }
+.sheet-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--hair); padding-bottom: 1px; }
 .blk { background: var(--surface); padding: 14px 16px; transition: opacity .45s ease, transform .45s ease; }
 @media (min-width: 760px) {
   .sheet-body { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "fetch current" "energy study"; }
@@ -175,7 +177,7 @@ h1 { margin: 0; font: 400 23px/1.1 var(--font-display); letter-spacing: .005em; 
 }
 .blk.pend { opacity: .38; transform: translateY(6px); }
 .lab { margin: 0 0 6px; font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.hero { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.hero { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; min-height: 44px; contain: layout; }
 .num { font: 400 44px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .unit { font: 400 20px var(--font-display); color: var(--ink2); }
 .tag { margin-left: 6px; padding: 2px 9px; border-radius: 999px; font: 600 12px var(--font-ui); border: 1.5px solid var(--ink); animation: fadein .4s both; }
@@ -187,7 +189,7 @@ h1 { margin: 0; font: 400 23px/1.1 var(--font-display); letter-spacing: .005em; 
 .fbar .segs i { flex: 1; display: block; border-radius: 3px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 .fbar .segs i:nth-child(1) { background: var(--f1); } .fbar .segs i:nth-child(2) { background: var(--f2); transition-delay: .08s; } .fbar .segs i:nth-child(3) { background: var(--f3); transition-delay: .16s; }
 .fbar.pop .segs i { transform: scaleX(1); }
-.star { position: absolute; top: 0; left: 0; width: 24px; margin-left: -12px; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.star { position: absolute; top: 0; left: 0; width: 24px; margin-left: -12px; opacity: 0; transition: opacity .25s; pointer-events: none; will-change: transform; transform: translate3d(0, 0, 0); }
 .fbar.pop .star { opacity: 1; }
 .star svg { display: block; width: 24px; height: 24px; fill: var(--ink); stroke: var(--surface); stroke-width: 2.2; paint-order: stroke; }
 .star::after { content: ""; display: block; width: 2px; height: 8px; margin: -2px auto 0; background: var(--ink); }
@@ -268,6 +270,9 @@ h1 { margin: 0; font: 400 23px/1.1 var(--font-display); letter-spacing: .005em; 
 .tour-nav .btns { margin-left: auto; }
 @media (max-width: 620px) {
   .tourcard { padding: 10px 14px 12px; } .tourcard h2 { font-size: 20px; } .tourcard p { font-size: 13px; }
+  .title-panel:not(.open) .more > .layers, .title-panel:not(.open) .more > .legend, .title-panel:not(.open) .more > .size-legend { display: none; } .morebtn { display: inline-block; }
+}
+@media (max-height: 760px) {
   .title-panel:not(.open) .more > .layers, .title-panel:not(.open) .more > .legend, .title-panel:not(.open) .more > .size-legend { display: none; } .morebtn { display: inline-block; }
 }
 @media (max-width: 620px) {
@@ -682,6 +687,7 @@ function resize() {
   const first = W === 0;
   W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  if (S.starPos) setStar(S.starPos);
   if (first && W > 0) { measureDock(); Object.assign(view, homeView()); clampView(); }
   schedule();
 }
@@ -972,7 +978,7 @@ function resetSheet(res) {
   $('shKind').textContent = res.farm ? 'Current aquaculture site: ' + res.farm.name : 'Your hypothetical site';
   $('shCoords').textContent = fmtLat(res.lat) + ', ' + fmtLon(res.lon);
   $('fbar').classList.remove('pop');
-  const star = $('star'); star.style.left = '0%';
+  setStar(0);
   $('fetchNum').textContent = '0.0'; $('fetchUnit').textContent = 'km'; $('fetchTag').hidden = true;
   [...$('fnames').children].forEach(s => s.classList.remove('on'));
   $('fetchNote').textContent = '';
@@ -1027,8 +1033,8 @@ function fillStudy(res) {
       '<div class="bwrap"><span class="bv">' + num2(g.mech) + '</span><div class="bar mech" style="height:' + (g.mech / top * 100) + '%"></div></div></div></div>';
   });
   h += '</div><div class="glabels">' + GROUPS.map(g => '<div><b>' + g.label + '</b><span>n = ' + g.n + '</span></div>').join('') + '</div>';
-  h += '<table class="sr-only"><caption>Mean mortality events per farm by energy score</caption><tr><th>Energy score</th><th>Farms</th><th>Water quality</th><th>Mechanical</th></tr>' +
-    GROUPS.map(g => '<tr><td>' + g.label + '</td><td>' + g.n + '</td><td>' + num2(g.wq) + '</td><td>' + num2(g.mech) + '</td></tr>').join('') + '</table>';
+  h += '<div class="sr-only"><table><caption>Mean mortality events per farm by energy score</caption><tr><th>Energy score</th><th>Farms</th><th>Water quality</th><th>Mechanical</th></tr>' +
+    GROUPS.map(g => '<tr><td>' + g.label + '</td><td>' + g.n + '</td><td>' + num2(g.wq) + '</td><td>' + num2(g.mech) + '</td></tr>').join('') + '</table></div>';
   $('chart').innerHTML = h;
   const g = GROUPS[Math.max(0, gi)];
   $('chartFoot').textContent = 'Mean events per farm, 2011 to 2026. Energy 2 is the most sheltered group and 5 the most exposed. ' +
@@ -1037,6 +1043,7 @@ function fillStudy(res) {
     'Water-quality differences between the groups are statistically significant (ANOVA p = 0.0077); mechanical differences are not (p = 0.4199). Raw counts, not adjusted for years in operation.' +
     (res.farm ? ' ' + res.farm.name + ' itself has ' + res.farm.wq + ' water-quality and ' + res.farm.mech + ' mechanical events on record.' : '');
 }
+function setStar(pos) { S.starPos = pos; $('star').style.transform = 'translate3d(' + (pos * $('fbar').clientWidth) + 'px, 0, 0)'; }
 function setFetchReadout(m) { const [n, u] = fmtDist(m); $('fetchNum').textContent = n; $('fetchUnit').textContent = u; }
 async function run(res, token) {
   S.skip = false; S.mode = 'running'; S.res = res; S.anim = { rays: 0, line: 0, labels: false, station: false };
@@ -1051,8 +1058,8 @@ async function run(res, token) {
   $('sheet').hidden = false; measureDock(); await wait(300, token); if (token !== S.token) return;
   $('fbar').classList.add('pop'); await wait(500, token); if (token !== S.token) return;
   const target = barPos(res.maxF);
-  await anim(1200, p => { const pos = target * easeOut(p); $('star').style.left = (pos * 100) + '%'; setFetchReadout(invBarPos(pos)); }, token); if (token !== S.token) return;
-  $('star').style.left = (target * 100) + '%'; setFetchReadout(res.maxF);
+  await anim(1200, p => { const pos = target * easeOut(p); setStar(pos); setFetchReadout(invBarPos(pos)); }, token); if (token !== S.token) return;
+  setStar(target); setFetchReadout(res.maxF);
   const tag = $('fetchTag'); tag.textContent = FETCH_NAMES[res.cls]; tag.hidden = false;
   $('fnames').children[res.cls - 1].classList.add('on');
   const th = res.imax * 360 / NDIR;
@@ -1185,6 +1192,7 @@ $('replay').onclick = () => { if (S.res) startRun(S.res); };
 $('collapse').onclick = () => {
   const sh = $('sheet'), c = sh.classList.toggle('collapsed'); $('collapse').setAttribute('aria-expanded', String(!c));
   $('collapse').setAttribute('aria-label', c ? 'Expand results' : 'Collapse results');
+  if (!c && S.starPos) setStar(S.starPos);
 };
 let pendingTour = false;
 function openAbout() { $('about').hidden = false; $('aboutClose').focus(); }
